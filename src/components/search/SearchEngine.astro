@@ -1,0 +1,284 @@
+---
+// SearchEngine.astro - Fuse.js integration for client-side search
+---
+
+<script>
+  // Search engine powered by Fuse.js with advanced filtering and configuration
+  document.addEventListener('DOMContentLoaded', async () => {
+    // Dynamic import of Fuse.js
+    const Fuse = (await import('fuse.js')).default;
+
+    let searchIndex: any = null;
+    let fuse: any = null;
+    let activeFilters: Set<string> = new Set();
+
+    // Fuse.js configuration optimized for our content
+    const fuseOptions = {
+      // Search configuration
+      includeScore: true,
+      includeMatches: true,
+      threshold: 0.4,        // Lower = more strict matching
+      distance: 100,         // How far to search
+      minMatchCharLength: 2, // Minimum characters to match
+      ignoreLocation: true,  // Don't care about position in text
+
+      // Fields to search with weights
+      keys: [
+        { name: 'title', weight: 0.3 },
+        { name: 'summary', weight: 0.2 },
+        { name: '_searchText', weight: 0.2 },
+        { name: 'tags', weight: 0.15 },
+        { name: 'chapter', weight: 0.1 },
+        { name: 'type', weight: 0.05 }
+      ]
+    };
+
+    // Content type configuration
+    const contentTypes = {
+      chapters: { name: 'Chapters', icon: '📖', color: 'blue' },
+      places: { name: 'Places', icon: '🏰', color: 'green' },
+      people: { name: 'People', icon: '👤', color: 'purple' },
+      factions: { name: 'Factions', icon: '⚔️', color: 'red' },
+      deities: { name: 'Deities', icon: '✨', color: 'yellow' },
+      timeline: { name: 'Timeline', icon: '📅', color: 'indigo' },
+      calendar: { name: 'Calendar', icon: '🗓️', color: 'pink' },
+      items: { name: 'Items', icon: '🎒', color: 'orange' }
+    };
+
+    // Load search index
+    async function loadSearchIndex() {
+      try {
+        console.log('🔍 Loading search index...');
+        const response = await fetch('/search-index.json');
+
+        if (!response.ok) {
+          throw new Error(`Failed to load search index: ${response.status}`);
+        }
+
+        searchIndex = await response.json();
+
+        // Initialize Fuse with the entries
+        fuse = new Fuse(searchIndex.entries, fuseOptions);
+
+        console.log(`✅ Search index loaded: ${searchIndex.metadata.totalEntries} entries`);
+
+        // Initialize filters UI
+        initializeFilters();
+
+        // Dispatch ready event
+        document.dispatchEvent(new CustomEvent('search-ready', {
+          detail: { metadata: searchIndex.metadata }
+        }));
+
+      } catch (error) {
+        console.error('❌ Failed to load search index:', error);
+
+        // Dispatch error event
+        document.dispatchEvent(new CustomEvent('search-error', {
+          detail: { error: error.message }
+        }));
+      }
+    }
+
+    // Initialize filter buttons
+    function initializeFilters() {
+      const filtersContainer = document.getElementById('search-filters');
+      if (!filtersContainer || !searchIndex) return;
+
+      const collectionsDiv = filtersContainer.querySelector('div') || filtersContainer.appendChild(document.createElement('div'));
+      collectionsDiv.className = 'flex flex-wrap gap-2';
+
+      // Create filter buttons for each content type that has entries
+      Object.entries(searchIndex.metadata.collections).forEach(([type, count]) => {
+        if (count > 0) {
+          const config = contentTypes[type as keyof typeof contentTypes];
+          const button = document.createElement('button');
+
+          button.type = 'button';
+          button.className = 'filter-button inline-flex items-center px-3 py-1.5 text-sm font-medium rounded-full border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors';
+          button.dataset.type = type;
+
+          button.innerHTML = `
+            <span class="mr-1">${config.icon}</span>
+            <span>${config.name}</span>
+            <span class="ml-1.5 px-1.5 py-0.5 text-xs bg-gray-100 rounded-full">${count}</span>
+          `;
+
+          button.addEventListener('click', () => toggleFilter(type));
+          collectionsDiv.appendChild(button);
+        }
+      });
+
+      // Add "Clear All" button
+      const clearButton = document.createElement('button');
+      clearButton.type = 'button';
+      clearButton.className = 'clear-filters-button hidden px-3 py-1.5 text-sm font-medium text-red-600 hover:text-red-800 focus:outline-none';
+      clearButton.textContent = 'Clear filters';
+      clearButton.addEventListener('click', clearAllFilters);
+      collectionsDiv.appendChild(clearButton);
+    }
+
+    // Toggle content type filter
+    function toggleFilter(type: string) {
+      const button = document.querySelector(`[data-type="${type}"]`) as HTMLButtonElement;
+      if (!button) return;
+
+      if (activeFilters.has(type)) {
+        // Remove filter
+        activeFilters.delete(type);
+        button.classList.remove('bg-blue-100', 'text-blue-800', 'border-blue-300');
+        button.classList.add('bg-white', 'text-gray-700', 'border-gray-300');
+      } else {
+        // Add filter
+        activeFilters.add(type);
+        button.classList.remove('bg-white', 'text-gray-700', 'border-gray-300');
+        button.classList.add('bg-blue-100', 'text-blue-800', 'border-blue-300');
+      }
+
+      // Update clear button visibility
+      const clearButton = document.querySelector('.clear-filters-button') as HTMLButtonElement;
+      if (clearButton) {
+        if (activeFilters.size > 0) {
+          clearButton.classList.remove('hidden');
+        } else {
+          clearButton.classList.add('hidden');
+        }
+      }
+
+      // Re-run current search with new filters
+      const searchInput = document.getElementById('search-input') as HTMLInputElement;
+      if (searchInput && searchInput.value.trim()) {
+        performSearch(searchInput.value.trim());
+      }
+    }
+
+    // Clear all filters
+    function clearAllFilters() {
+      activeFilters.clear();
+
+      // Reset all filter buttons
+      document.querySelectorAll('.filter-button').forEach(button => {
+        button.classList.remove('bg-blue-100', 'text-blue-800', 'border-blue-300');
+        button.classList.add('bg-white', 'text-gray-700', 'border-gray-300');
+      });
+
+      // Hide clear button
+      const clearButton = document.querySelector('.clear-filters-button') as HTMLButtonElement;
+      if (clearButton) {
+        clearButton.classList.add('hidden');
+      }
+
+      // Re-run current search
+      const searchInput = document.getElementById('search-input') as HTMLInputElement;
+      if (searchInput && searchInput.value.trim()) {
+        performSearch(searchInput.value.trim());
+      }
+    }
+
+    // Filter results by active content types
+    function filterResults(results: any[]): any[] {
+      if (activeFilters.size === 0) return results;
+
+      return results.filter(result =>
+        activeFilters.has(result.item.type)
+      );
+    }
+
+    // Perform search with Fuse.js
+    function performSearch(query: string) {
+      if (!fuse) {
+        console.warn('Search not ready yet');
+        return;
+      }
+
+      if (!query.trim()) {
+        // Dispatch empty results
+        document.dispatchEvent(new CustomEvent('search-results', {
+          detail: { results: [], query: '' }
+        }));
+        return;
+      }
+
+      try {
+        // Perform search
+        const rawResults = fuse.search(query);
+
+        // Filter by active content types
+        const filteredResults = filterResults(rawResults);
+
+        // Transform results for display (extract item and add score)
+        const results = filteredResults.map((result: any) => ({
+          ...result.item,
+          score: result.score,
+          matches: result.matches
+        }));
+
+        // Sort by score (lower is better with Fuse.js)
+        results.sort((a: any, b: any) => a.score - b.score);
+
+        console.log(`🔍 Search "${query}": ${results.length} results (from ${rawResults.length} unfiltered)`);
+
+        // Dispatch results
+        document.dispatchEvent(new CustomEvent('search-results', {
+          detail: { results, query, totalResults: rawResults.length }
+        }));
+
+      } catch (error) {
+        console.error('Search error:', error);
+
+        // Dispatch empty results on error
+        document.dispatchEvent(new CustomEvent('search-results', {
+          detail: { results: [], query }
+        }));
+      }
+    }
+
+    // Listen for search requests
+    document.addEventListener('search-request', (e: any) => {
+      const { query } = e.detail;
+      performSearch(query);
+    });
+
+    // Update search box state when we have results
+    document.addEventListener('search-results', (e: any) => {
+      const { results } = e.detail;
+      const searchBox = document.querySelector('.search-box') as HTMLElement;
+
+      if (searchBox) {
+        if (results.length > 0) {
+          searchBox.classList.add('has-results');
+        } else {
+          searchBox.classList.remove('has-results');
+        }
+      }
+    });
+
+    // Initialize search index
+    await loadSearchIndex();
+  });
+</script>
+
+<style>
+  /* Filter button animations */
+  .filter-button {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .filter-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .filter-button:active {
+    transform: translateY(0);
+  }
+
+  /* Clear button styling */
+  .clear-filters-button {
+    transition: opacity 0.2s ease-in-out;
+  }
+
+  .clear-filters-button:hover {
+    text-decoration: underline;
+  }
+</style>

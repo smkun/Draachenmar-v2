@@ -1,0 +1,97 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href: string;
+}
+
+export interface Props {
+  items: BreadcrumbItem[];
+  currentPage?: string;
+}
+
+const { items, currentPage } = Astro.props;
+
+// Always include home as first item if not already present
+const breadcrumbItems = items[0]?.href === '/' ? items : [{ label: 'Home', href: '/' }, ...items];
+---
+
+{breadcrumbItems.length > 1 && (
+  <nav class="mb-8" aria-label="Breadcrumb">
+    <ol class="flex items-center space-x-2 text-sm text-gray-600">
+      {breadcrumbItems.map((item, index) => (
+        <li class="flex items-center">
+          {index > 0 && (
+            <svg
+              class="mx-2 h-4 w-4 text-gray-400"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          )}
+
+          {index === breadcrumbItems.length - 1 || item.label === currentPage ? (
+            <span class="font-medium text-gray-900" aria-current="page">
+              {item.label}
+            </span>
+          ) : (
+            <a
+              href={item.href}
+              class="hover:text-gray-900 transition-colors"
+              title={`Go to ${item.label}`}
+            >
+              {item.label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<script>
+  // Add structured data for breadcrumbs (JSON-LD)
+  if (typeof window !== 'undefined') {
+    const breadcrumbList = document.querySelector('[aria-label="Breadcrumb"] ol');
+    if (breadcrumbList) {
+      const breadcrumbItems = Array.from(breadcrumbList.querySelectorAll('li')).map((li, index) => {
+        const link = li.querySelector('a');
+        const span = li.querySelector('span[aria-current="page"]');
+
+        if (link) {
+          return {
+            '@type': 'ListItem',
+            position: index + 1,
+            name: link.textContent?.trim(),
+            item: link.href
+          };
+        } else if (span) {
+          return {
+            '@type': 'ListItem',
+            position: index + 1,
+            name: span.textContent?.trim()
+          };
+        }
+        return null;
+      }).filter(Boolean);
+
+      if (breadcrumbItems.length > 0) {
+        const structuredData = {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumbItems
+        };
+
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(structuredData);
+        document.head.appendChild(script);
+      }
+    }
+  }
+</script>

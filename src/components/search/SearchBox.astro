@@ -1,0 +1,214 @@
+---
+export interface Props {
+  placeholder?: string;
+  autofocus?: boolean;
+  class?: string;
+}
+
+const {
+  placeholder = "Search places, people, factions...",
+  autofocus = false,
+  class: className = ""
+} = Astro.props;
+---
+
+<div class={`search-box relative ${className}`.trim()}>
+  <!-- Search Input -->
+  <div class="relative">
+    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+      <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+    </div>
+
+    <input
+      type="text"
+      id="search-input"
+      class="block w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+      placeholder={placeholder}
+      autofocus={autofocus}
+      autocomplete="off"
+      spellcheck="false"
+      role="combobox"
+      aria-label="Search content"
+      aria-describedby="search-help"
+      aria-expanded="false"
+      aria-haspopup="listbox"
+      aria-controls="search-results-list"
+      aria-autocomplete="list"
+    />
+
+    <!-- Keyboard Shortcut Hint -->
+    <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+      <kbd class="hidden sm:inline-flex items-center px-2 py-1 text-xs font-medium text-gray-400 bg-gray-100 border border-gray-200 rounded">
+        ⌘K
+      </kbd>
+    </div>
+
+    <!-- Clear Button (hidden by default) -->
+    <button
+      type="button"
+      id="search-clear"
+      class="absolute inset-y-0 right-0 pr-3 hidden items-center text-gray-400 hover:text-gray-600 focus:outline-none focus:text-gray-600"
+      aria-label="Clear search"
+    >
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Search Help Text -->
+  <div id="search-help" class="mt-2 text-sm text-gray-500">
+    Press <kbd class="px-1 py-0.5 text-xs font-medium bg-gray-100 border border-gray-200 rounded">⌘</kbd> +
+    <kbd class="px-1 py-0.5 text-xs font-medium bg-gray-100 border border-gray-200 rounded">K</kbd>
+    to focus, <kbd class="px-1 py-0.5 text-xs font-medium bg-gray-100 border border-gray-200 rounded">↓</kbd>
+    <kbd class="px-1 py-0.5 text-xs font-medium bg-gray-100 border border-gray-200 rounded">↑</kbd>
+    to navigate, <kbd class="px-1 py-0.5 text-xs font-medium bg-gray-100 border border-gray-200 rounded">Enter</kbd> to select
+  </div>
+
+  <!-- Search Filters (will be populated by JavaScript) -->
+  <div id="search-filters" class="mt-3 hidden">
+    <div class="flex flex-wrap gap-2">
+      <!-- Filter buttons will be added here by JavaScript -->
+    </div>
+  </div>
+</div>
+
+<style>
+  .search-box input:focus + .absolute kbd {
+    @apply opacity-0;
+  }
+
+  .search-box.has-results #search-help {
+    @apply hidden;
+  }
+
+  .search-box.has-results #search-filters {
+    @apply flex;
+  }
+
+  .search-box input:not(:placeholder-shown) ~ #search-clear {
+    @apply flex;
+  }
+
+  .search-box input:not(:placeholder-shown) ~ .absolute kbd {
+    @apply hidden;
+  }
+
+  /* Focus styles for accessibility */
+  .search-box input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+
+  .search-box button:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+    border-radius: 4px;
+  }
+
+  /* Dark mode support (if implemented later) */
+  @media (prefers-color-scheme: dark) {
+    .search-box input {
+      @apply bg-gray-800 border-gray-600 text-gray-100 placeholder-gray-400;
+    }
+
+    .search-box input:focus {
+      @apply ring-blue-400 border-blue-400;
+    }
+  }
+</style>
+
+<script>
+  // Search box functionality with keyboard shortcuts and accessibility
+  document.addEventListener('DOMContentLoaded', () => {
+    const searchInput = document.getElementById('search-input') as HTMLInputElement;
+    const searchClear = document.getElementById('search-clear') as HTMLButtonElement;
+    const searchBox = document.querySelector('.search-box') as HTMLElement;
+
+    if (!searchInput || !searchClear || !searchBox) return;
+
+    // Global keyboard shortcut (Cmd/Ctrl + K)
+    document.addEventListener('keydown', (e) => {
+      // Cmd+K or Ctrl+K to focus search
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+
+      // Escape to clear search and blur
+      if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.value = '';
+        searchInput.blur();
+        // Dispatch input event to trigger search clearing
+        searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+
+    // Clear button functionality
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchInput.focus();
+      // Dispatch input event to trigger search clearing
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+
+    // Input change handling for UI updates
+    searchInput.addEventListener('input', (e) => {
+      const target = e.target as HTMLInputElement;
+      const hasValue = target.value.length > 0;
+
+      // Toggle clear button visibility
+      if (hasValue) {
+        searchClear.classList.remove('hidden');
+        searchClear.classList.add('flex');
+      } else {
+        searchClear.classList.add('hidden');
+        searchClear.classList.remove('flex');
+      }
+
+      // Update search box state for CSS styling
+      if (hasValue) {
+        searchBox.classList.add('has-input');
+      } else {
+        searchBox.classList.remove('has-input', 'has-results');
+      }
+    });
+
+    // Focus handling for keyboard shortcut hints
+    searchInput.addEventListener('focus', () => {
+      searchBox.classList.add('focused');
+    });
+
+    searchInput.addEventListener('blur', () => {
+      searchBox.classList.remove('focused');
+    });
+
+    // Debounced search functionality (will be connected to search system)
+    let searchTimeout: number;
+    searchInput.addEventListener('input', (e) => {
+      const target = e.target as HTMLInputElement;
+      const query = target.value.trim();
+
+      // Clear previous timeout
+      clearTimeout(searchTimeout);
+
+      // Debounce search by 300ms
+      searchTimeout = window.setTimeout(() => {
+        // Dispatch custom search event for other components to handle
+        const searchEvent = new CustomEvent('search', {
+          detail: { query, element: target },
+          bubbles: true
+        });
+        document.dispatchEvent(searchEvent);
+      }, 300);
+    });
+
+    // Initial state setup
+    if (searchInput.value.length > 0) {
+      searchBox.classList.add('has-input');
+    }
+  });
+</script>

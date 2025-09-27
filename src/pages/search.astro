@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchBox from '../components/search/SearchBox.astro';
+import SearchResults from '../components/search/SearchResults.astro';
+import SearchEngine from '../components/search/SearchEngine.astro';
+---
+
+<BaseLayout
+  title="Search - Draachenmar Campaign Setting"
+  description="Search through places, people, factions, deities, and lore of the Draachenmar campaign setting"
+>
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <!-- Page Header -->
+    <div class="text-center mb-8">
+      <h1 class="text-3xl font-bold text-gray-900 mb-4">Search Draachenmar</h1>
+      <p class="text-lg text-gray-600">
+        Discover places, people, factions, deities, and lore from across the campaign setting
+      </p>
+    </div>
+
+    <!-- Search Interface -->
+    <div class="max-w-2xl mx-auto mb-8">
+      <SearchBox autofocus={true} />
+    </div>
+
+    <!-- Search Results -->
+    <div class="max-w-3xl mx-auto">
+      <SearchResults />
+    </div>
+
+    <!-- Search Tips -->
+    <div class="max-w-2xl mx-auto mt-12 p-6 bg-gray-50 rounded-lg">
+      <h2 class="text-lg font-semibold text-gray-900 mb-3">Search Tips</h2>
+      <ul class="space-y-2 text-sm text-gray-600">
+        <li>• Use <kbd class="px-1 py-0.5 bg-white border rounded text-xs">⌘K</kbd> (Mac) or <kbd class="px-1 py-0.5 bg-white border rounded text-xs">Ctrl+K</kbd> (PC) to quickly focus the search box</li>
+        <li>• Filter results by content type using the filter buttons that appear when you search</li>
+        <li>• Use arrow keys to navigate results and <kbd class="px-1 py-0.5 bg-white border rounded text-xs">Enter</kbd> to select</li>
+        <li>• Search across titles, summaries, content, tags, and metadata for comprehensive results</li>
+        <li>• Try searching for character names, place names, factions, or general concepts like "fortress" or "magic"</li>
+      </ul>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="max-w-3xl mx-auto mt-8">
+      <h2 class="text-lg font-semibold text-gray-900 mb-4">Browse by Category</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a href="/chapters" class="p-4 bg-white border border-gray-200 rounded-lg hover:border-blue-300 hover:shadow-md transition-all">
+          <div class="text-2xl mb-2">📖</div>
+          <div class="font-medium text-gray-900">Chapters</div>
+          <div class="text-sm text-gray-500">Campaign structure</div>
+        </a>
+
+        <a href="/places" class="p-4 bg-white border border-gray-200 rounded-lg hover:border-green-300 hover:shadow-md transition-all">
+          <div class="text-2xl mb-2">🏰</div>
+          <div class="font-medium text-gray-900">Places</div>
+          <div class="text-sm text-gray-500">Locations & geography</div>
+        </a>
+
+        <a href="/people" class="p-4 bg-white border border-gray-200 rounded-lg hover:border-purple-300 hover:shadow-md transition-all">
+          <div class="text-2xl mb-2">👤</div>
+          <div class="font-medium text-gray-900">People</div>
+          <div class="text-sm text-gray-500">NPCs & characters</div>
+        </a>
+
+        <a href="/factions" class="p-4 bg-white border border-gray-200 rounded-lg hover:border-red-300 hover:shadow-md transition-all">
+          <div class="text-2xl mb-2">⚔️</div>
+          <div class="font-medium text-gray-900">Factions</div>
+          <div class="text-sm text-gray-500">Organizations & groups</div>
+        </a>
+
+        <a href="/deities" class="p-4 bg-white border border-gray-200 rounded-lg hover:border-yellow-300 hover:shadow-md transition-all">
+          <div class="text-2xl mb-2">✨</div>
+          <div class="font-medium text-gray-900">Deities</div>
+          <div class="text-sm text-gray-500">Gods & pantheon</div>
+        </a>
+
+        <a href="/timeline" class="p-4 bg-white border border-gray-200 rounded-lg hover:border-indigo-300 hover:shadow-md transition-all">
+          <div class="text-2xl mb-2">📅</div>
+          <div class="font-medium text-gray-900">Timeline</div>
+          <div class="text-sm text-gray-500">Historical events</div>
+        </a>
+
+        <a href="/calendar" class="p-4 bg-white border border-gray-200 rounded-lg hover:border-pink-300 hover:shadow-md transition-all">
+          <div class="text-2xl mb-2">🗓️</div>
+          <div class="font-medium text-gray-900">Calendar</div>
+          <div class="text-sm text-gray-500">Dates & festivals</div>
+        </a>
+
+        <a href="/items" class="p-4 bg-white border border-gray-200 rounded-lg hover:border-orange-300 hover:shadow-md transition-all">
+          <div class="text-2xl mb-2">🎒</div>
+          <div class="font-medium text-gray-900">Items</div>
+          <div class="text-sm text-gray-500">Equipment & artifacts</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Include Search Engine -->
+  <SearchEngine />
+</BaseLayout>
+
+<style>
+  /* Additional page-specific styles */
+  kbd {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  /* Quick links hover effects */
+  .grid a:hover {
+    transform: translateY(-1px);
+  }
+
+  .grid a:active {
+    transform: translateY(0);
+  }
+</style>

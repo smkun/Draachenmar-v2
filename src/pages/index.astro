@@ -1,16 +1,62 @@
 ---
-
+import PageLayout from '../layouts/PageLayout.astro';
+import ImageFigure from '../components/content/ImageFigure.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<PageLayout
+  title="Draachenmar Campaign Setting"
+  description="A comprehensive campaign setting for tabletop role-playing games"
+>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+      <h2 class="text-xl font-semibold text-gray-900 mb-3">Chapters</h2>
+      <p class="text-gray-600 mb-4">Explore the narrative structure and storylines of the campaign.</p>
+      <a href="/chapters" class="text-blue-600 hover:text-blue-800 font-medium">View Chapters →</a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+      <h2 class="text-xl font-semibold text-gray-900 mb-3">Places</h2>
+      <p class="text-gray-600 mb-4">Discover the locations, cities, and geographical features.</p>
+      <a href="/places" class="text-blue-600 hover:text-blue-800 font-medium">Explore Places →</a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+      <h2 class="text-xl font-semibold text-gray-900 mb-3">People</h2>
+      <p class="text-gray-600 mb-4">Meet the characters, NPCs, and notable figures.</p>
+      <a href="/people" class="text-blue-600 hover:text-blue-800 font-medium">Meet People →</a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+      <h2 class="text-xl font-semibold text-gray-900 mb-3">Factions</h2>
+      <p class="text-gray-600 mb-4">Learn about the organizations and political groups.</p>
+      <a href="/factions" class="text-blue-600 hover:text-blue-800 font-medium">View Factions →</a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+      <h2 class="text-xl font-semibold text-gray-900 mb-3">Deities</h2>
+      <p class="text-gray-600 mb-4">Understand the pantheon and religious systems.</p>
+      <a href="/deities" class="text-blue-600 hover:text-blue-800 font-medium">Learn About Deities →</a>
+    </div>
+
+    <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+      <h2 class="text-xl font-semibold text-gray-900 mb-3">Timeline & Calendar</h2>
+      <p class="text-gray-600 mb-4">Track historical events and temporal organization.</p>
+      <a href="/timeline" class="text-blue-600 hover:text-blue-800 font-medium">View Timeline →</a>
+    </div>
+  </div>
+
+  <!-- Test the ImageFigure component -->
+  <section class="mt-16">
+    <h2 class="text-2xl font-bold text-gray-900 mb-8 text-center">Featured Location</h2>
+    <div class="max-w-4xl mx-auto">
+      <ImageFigure
+        src="/images/places/test-location"
+        alt="A beautiful test location in the world of Draachenmar"
+        caption="A scenic location demonstrating the responsive image system"
+        width={1920}
+        height={1080}
+        loading="eager"
+      />
+    </div>
+  </section>
+</PageLayout>

@@ -1,0 +1,275 @@
+{
+  "metadata": {
+    "generated": "2025-09-27T17:01:04.241Z",
+    "version": "1.0.0",
+    "totalEntries": 10,
+    "collections": {
+      "chapters": 1,
+      "places": 2,
+      "people": 2,
+      "factions": 1,
+      "deities": 1,
+      "timeline": 1,
+      "calendar": 1,
+      "items": 1
+    },
+    "config": {
+      "maxContentLength": 500,
+      "maxSummaryLength": 200,
+      "stopWords": [
+        "the",
+        "a",
+        "an",
+        "and",
+        "or",
+        "but",
+        "in",
+        "on",
+        "at",
+        "to",
+        "for",
+        "of",
+        "with",
+        "by"
+      ],
+      "searchableFields": [
+        "title",
+        "summary",
+        "content",
+        "tags",
+        "chapter",
+        "type"
+      ]
+    }
+  },
+  "entries": [
+    {
+      "id": "calendar/calendar",
+      "type": "calendar",
+      "slug": "calendar",
+      "url": "/calendar/calendar",
+      "title": "Calendar",
+      "summary": "In-world calendar system and seasonal cycles",
+      "content": "Calendar The in-world calendar system, seasonal cycles, and temporal organization of Draachenmar will be documented here. <!-- Content to be extracted from PDF -->",
+      "tags": [
+        "calendar",
+        "seasons",
+        "time",
+        "cycles"
+      ],
+      "chapter": "Calendar",
+      "_searchText": "calendar in-world calendar system and seasonal cycles calendar the in-world calendar system, seasonal cycles, and temporal organization of draachenmar will be documented here. <!-- content to be extracted from pdf --> calendar seasons time cycles calendar",
+      "source": "Draachenmar 3.4 PDF",
+      "publishDate": null,
+      "image": "/images/calendar/hero-960.webp"
+    },
+    {
+      "id": "chapters/the-beginning",
+      "type": "chapters",
+      "slug": "the-beginning",
+      "url": "/chapters/the-beginning",
+      "title": "The Beginning",
+      "summary": "The opening chapter that sets the stage for the Draachenmar campaign",
+      "content": "The Beginning This is the opening chapter of the Draachenmar campaign setting. Here you'll find the fundamental information that sets the stage for adventures in this rich fantasy world. Overview The world of Draachenmar is a land of ancient mysteries, political intrigue, and epic adventures. This chapter provides the essential background knowledge that players and Game Masters need to begin their journey. Key Themes Ancient History: The echoes of past civilizations Political Tension: The...",
+      "tags": [
+        "introduction",
+        "campaign",
+        "setting"
+      ],
+      "chapter": "Chapter 1: The Beginning",
+      "_searchText": "the beginning the opening chapter that sets the stage for the draachenmar campaign the beginning this is the opening chapter of the draachenmar campaign setting. here you'll find the fundamental information that sets the stage for adventures in this rich fantasy world. overview the world of draachenmar is a land of ancient mysteries, political intrigue, and epic adventures. this chapter provides the essential background knowledge that players and game masters need to begin their journey. key themes ancient history: the echoes of past civilizations political tension: the... introduction campaign setting chapter 1: the beginning",
+      "source": "Draachenmar 3.4 PDF",
+      "publishDate": null,
+      "image": "/images/chapters/beginning-960.webp"
+    },
+    {
+      "id": "deities/morvain-the-protector",
+      "type": "deities",
+      "slug": "morvain-the-protector",
+      "url": "/deities/morvain-the-protector",
+      "title": "Morvain the Protector",
+      "summary": "God of protection, defense, and righteous warfare",
+      "content": "Morvain the Protector Morvain the Protector is one of the most widely revered deities in the realm, serving as the divine patron of all who stand guard against evil and chaos. Known as the Shield of the Innocent and the Sword of Justice, Morvain embodies the principles of righteous defense and protective warfare. Divine Aspects Primary Domains Protection: Safeguarding the innocent and vulnerable War: Righteous combat against evil forces Good: Upholding moral principles and justice Strength:...",
+      "tags": [
+        "deity",
+        "protection",
+        "war",
+        "defense",
+        "good"
+      ],
+      "chapter": "Gods and Pantheon",
+      "domain": [
+        "Protection",
+        "War",
+        "Good",
+        "Strength"
+      ],
+      "alignment": "Lawful Good",
+      "symbol": "Shield crossed with a sword",
+      "_searchText": "morvain the protector god of protection, defense, and righteous warfare morvain the protector morvain the protector is one of the most widely revered deities in the realm, serving as the divine patron of all who stand guard against evil and chaos. known as the shield of the innocent and the sword of justice, morvain embodies the principles of righteous defense and protective warfare. divine aspects primary domains protection: safeguarding the innocent and vulnerable war: righteous combat against evil forces good: upholding moral principles and justice strength:... deity protection war defense good gods and pantheon",
+      "source": "Draachenmar 3.4 PDF",
+      "publishDate": null,
+      "image": "/images/deities/morvain-960.webp"
+    },
+    {
+      "id": "factions/the-southern-guard",
+      "type": "factions",
+      "slug": "the-southern-guard",
+      "url": "/factions/the-southern-guard",
+      "title": "The Southern Guard",
+      "summary": "Elite military organization defending the southern borders",
+      "content": "The Southern Guard The Southern Guard is an elite military organization dedicated to protecting the southern borders of the realm. Composed primarily of dwarven warriors, this faction has maintained an unbroken vigil for over three centuries. History Founded after the Great Southern Incursion, the Southern Guard was established as a permanent military presence to prevent future invasions from the mysterious threats that lurk in the southern wastelands. Key Historical Events Year 756: Formation...",
+      "tags": [
+        "military",
+        "defense",
+        "dwarves",
+        "south"
+      ],
+      "chapter": "Organizations and Factions",
+      "factionType": "Military Order",
+      "headquarters": "Gulanbarak, The Wall",
+      "leader": "Captain Thorin Ironbeard",
+      "_searchText": "the southern guard elite military organization defending the southern borders the southern guard the southern guard is an elite military organization dedicated to protecting the southern borders of the realm. composed primarily of dwarven warriors, this faction has maintained an unbroken vigil for over three centuries. history founded after the great southern incursion, the southern guard was established as a permanent military presence to prevent future invasions from the mysterious threats that lurk in the southern wastelands. key historical events year 756: formation... military defense dwarves south organizations and factions",
+      "source": "Draachenmar 3.4 PDF",
+      "publishDate": null,
+      "image": "/images/factions/southern-guard-960.webp"
+    },
+    {
+      "id": "items/example-magic-item",
+      "type": "items",
+      "slug": "example-magic-item",
+      "url": "/items/example-magic-item",
+      "title": "Example Magic Item",
+      "summary": "A sample magical item for testing the content model",
+      "content": "Example Magic Item This is a sample magical item used to test the content model structure. It will be replaced with actual content from the Draachenmar 3.4 PDF. Properties Type: Weapon Rarity: Uncommon Value: 500 gold pieces Content to be extracted from the Draachenmar 3.4 PDF",
+      "tags": [
+        "magic",
+        "sample",
+        "testing"
+      ],
+      "chapter": "Magic Items",
+      "itemType": "Weapon",
+      "rarity": "Uncommon",
+      "value": "500 gold pieces",
+      "_searchText": "example magic item a sample magical item for testing the content model example magic item this is a sample magical item used to test the content model structure. it will be replaced with actual content from the draachenmar 3.4 pdf. properties type: weapon rarity: uncommon value: 500 gold pieces content to be extracted from the draachenmar 3.4 pdf magic sample testing magic items",
+      "source": "Draachenmar 3.4 PDF",
+      "publishDate": null,
+      "image": null
+    },
+    {
+      "id": "people/elena-brightforge",
+      "type": "people",
+      "slug": "elena-brightforge",
+      "url": "/people/elena-brightforge",
+      "title": "Elena Brightforge",
+      "summary": "Master smith and leader of the Ironclad Mining Consortium",
+      "content": "Elena Brightforge Elena Brightforge is a master artificer and the dynamic leader of the Ironclad Mining Consortium, the largest mining operation in the treacherous Iron Peaks. Her innovative engineering solutions and business acumen have revolutionized mountain mining in the region. Background Born in the industrial city of Gearhaven, Elena showed an early aptitude for both craftsmanship and leadership. She apprenticed under master smiths and engineers before striking out on her own to...",
+      "tags": [
+        "human",
+        "smith",
+        "leader",
+        "mining"
+      ],
+      "chapter": "People and Places",
+      "race": "Human",
+      "class": "Artificer",
+      "occupation": "Mining Consortium Leader",
+      "location": "Iron Peaks Mining Camp",
+      "faction": "Ironclad Mining Consortium",
+      "_searchText": "elena brightforge master smith and leader of the ironclad mining consortium elena brightforge elena brightforge is a master artificer and the dynamic leader of the ironclad mining consortium, the largest mining operation in the treacherous iron peaks. her innovative engineering solutions and business acumen have revolutionized mountain mining in the region. background born in the industrial city of gearhaven, elena showed an early aptitude for both craftsmanship and leadership. she apprenticed under master smiths and engineers before striking out on her own to... human smith leader mining people and places",
+      "source": "Draachenmar 3.4 PDF",
+      "publishDate": null,
+      "image": null
+    },
+    {
+      "id": "people/thorin-ironbeard",
+      "type": "people",
+      "slug": "thorin-ironbeard",
+      "url": "/people/thorin-ironbeard",
+      "title": "Thorin Ironbeard",
+      "summary": "Dwarven captain and commander of Gulanbarak fortress",
+      "content": "Thorin Ironbeard Captain Thorin Ironbeard is a legendary dwarven warrior who has commanded the fortress of Gulanbarak for over two decades. His tactical brilliance and unwavering dedication to duty have made him one of the most respected military leaders in the realm. Background Born in the deep halls of Gulanbarak, Thorin grew up surrounded by the warrior tradition of his clan. He enlisted in the fortress guard at the age of 30 and quickly rose through the ranks due to his natural leadership...",
+      "tags": [
+        "dwarf",
+        "military",
+        "commander",
+        "gulanbarak"
+      ],
+      "chapter": "People and Places",
+      "race": "Mountain Dwarf",
+      "class": "Fighter",
+      "occupation": "Fortress Commander",
+      "location": "Gulanbarak, The Wall",
+      "faction": "The Southern Guard",
+      "_searchText": "thorin ironbeard dwarven captain and commander of gulanbarak fortress thorin ironbeard captain thorin ironbeard is a legendary dwarven warrior who has commanded the fortress of gulanbarak for over two decades. his tactical brilliance and unwavering dedication to duty have made him one of the most respected military leaders in the realm. background born in the deep halls of gulanbarak, thorin grew up surrounded by the warrior tradition of his clan. he enlisted in the fortress guard at the age of 30 and quickly rose through the ranks due to his natural leadership... dwarf military commander gulanbarak people and places",
+      "source": "Draachenmar 3.4 PDF",
+      "publishDate": null,
+      "image": "/images/people/thorin-960.webp"
+    },
+    {
+      "id": "places/gulanbarak-the-wall",
+      "type": "places",
+      "slug": "gulanbarak-the-wall",
+      "url": "/places/gulanbarak-the-wall",
+      "title": "Gulanbarak, The Wall",
+      "summary": "Dwarven fortress guarding the south",
+      "content": "Gulanbarak, The Wall Gulanbarak stands as an imposing dwarven fortress that has guarded the southern approaches for centuries. Known simply as \"The Wall\" by many, this stronghold represents the pinnacle of dwarven defensive architecture. History Built during the Age of Stone, Gulanbarak was constructed to defend against the threats that emerged from the southern wastelands. The fortress has never fallen to siege, earning it a legendary reputation among military strategists. Architecture The...",
+      "tags": [
+        "dwarves",
+        "the-wall",
+        "defense",
+        "fortress"
+      ],
+      "chapter": "People and Places",
+      "region": "Southern Reaches",
+      "population": "2,000 dwarves",
+      "government": "Military hierarchy",
+      "_searchText": "gulanbarak, the wall dwarven fortress guarding the south gulanbarak, the wall gulanbarak stands as an imposing dwarven fortress that has guarded the southern approaches for centuries. known simply as \"the wall\" by many, this stronghold represents the pinnacle of dwarven defensive architecture. history built during the age of stone, gulanbarak was constructed to defend against the threats that emerged from the southern wastelands. the fortress has never fallen to siege, earning it a legendary reputation among military strategists. architecture the... dwarves the-wall defense fortress people and places",
+      "source": "Draachenmar 3.4 PDF",
+      "publishDate": null,
+      "image": "/images/gulanbarak/hero-960.webp"
+    },
+    {
+      "id": "places/iron-peaks",
+      "type": "places",
+      "slug": "iron-peaks",
+      "url": "/places/iron-peaks",
+      "title": "Iron Peaks",
+      "summary": "Treacherous mountain range known for its rich mineral deposits",
+      "content": "Iron Peaks The Iron Peaks stand as a formidable mountain range in the northern territories, renowned for their treacherous terrain and abundant mineral wealth. These jagged peaks have claimed many lives, but continue to draw prospectors and mining expeditions seeking fortune. Geography The Iron Peaks stretch for over 200 miles across the northern border, forming a natural barrier between the civilized lands and the unknown regions beyond. The mountains are characterized by: Sharp ridges with...",
+      "tags": [
+        "mountains",
+        "mining",
+        "dangerous",
+        "minerals"
+      ],
+      "chapter": "Geography",
+      "region": "Northern Territories",
+      "population": "Uninhabited (mining camps)",
+      "government": "None",
+      "_searchText": "iron peaks treacherous mountain range known for its rich mineral deposits iron peaks the iron peaks stand as a formidable mountain range in the northern territories, renowned for their treacherous terrain and abundant mineral wealth. these jagged peaks have claimed many lives, but continue to draw prospectors and mining expeditions seeking fortune. geography the iron peaks stretch for over 200 miles across the northern border, forming a natural barrier between the civilized lands and the unknown regions beyond. the mountains are characterized by: sharp ridges with... mountains mining dangerous minerals geography",
+      "source": "Draachenmar 3.4 PDF",
+      "publishDate": null,
+      "image": null
+    },
+    {
+      "id": "timeline/timeline",
+      "type": "timeline",
+      "slug": "timeline",
+      "url": "/timeline/timeline",
+      "title": "Timeline",
+      "summary": "Chronological events in the world of Draachenmar",
+      "content": "Timeline Chronological events and historical periods in the world of Draachenmar will be documented here. <!-- Content to be extracted from PDF -->",
+      "tags": [
+        "timeline",
+        "history",
+        "chronology"
+      ],
+      "chapter": "Timeline",
+      "_searchText": "timeline chronological events in the world of draachenmar timeline chronological events and historical periods in the world of draachenmar will be documented here. <!-- content to be extracted from pdf --> timeline history chronology timeline",
+      "source": "Draachenmar 3.4 PDF",
+      "publishDate": null,
+      "image": "/images/timeline/hero-960.webp"
+    }
+  ]
+}
